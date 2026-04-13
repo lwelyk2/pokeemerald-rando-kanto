@@ -25,14 +25,14 @@
       "direction": "down"
     },
     {
-      "map": "MAP_ROUTE4",
-      "offset": 10,
-      "direction": "left"
-    },
-    {
       "map": "MAP_ROUTE9",
       "offset": 10,
       "direction": "right"
+    },
+    {
+      "map": "MAP_ROUTE4_EAST_FRLG",
+      "offset": 10,
+      "direction": "left"
     }
   ],
   "object_events": [
