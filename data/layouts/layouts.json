@@ -10335,6 +10335,32 @@
       "border_filepath": "data/layouts/MoonRuins_Room1_Frlg/border.bin",
       "blockdata_filepath": "data/layouts/MoonRuins_Room1_Frlg/map.bin",
       "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROUTE2_NORTH_FRLG",
+      "name": "Route2_North_Frlg_Layout",
+      "width": 24,
+      "height": 13,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_ViridianCity",
+      "border_filepath": "data/layouts/Route2_North_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Route2_North_Frlg/map.bin",
+      "layout_version": "frlg"
+    },
+    {
+      "id": "LAYOUT_ROUTE2_SOUTH_FRLG",
+      "name": "Route2_South_Frlg_Layout",
+      "width": 24,
+      "height": 67,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_ViridianCity",
+      "border_filepath": "data/layouts/Route2_South_Frlg/border.bin",
+      "blockdata_filepath": "data/layouts/Route2_South_Frlg/map.bin",
+      "layout_version": "frlg"
     }
   ]
 }

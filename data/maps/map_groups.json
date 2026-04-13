@@ -884,7 +884,8 @@
     "SevenIsland_Frlg",
     "SixIsland_Frlg",
     "Route1_Frlg",
-    "Route2_Frlg",
+    "Route2_North_Frlg",
+    "Route2_South_Frlg",
     "Route3_Frlg",
     "Route4_Frlg",
     "Route5_Frlg",
@@ -927,7 +928,8 @@
     "SevenIsland_SevaultCanyon_Frlg",
     "SevenIsland_TanobyRuins_Frlg",
     "Route2_Frlg_VIridianCavern",
-    "Route1_Rainy_Frlg"
+    "Route1_Rainy_Frlg",
+    "Route2_Frlg"
   ],
   "gMapGroup_IndoorPallet_Frlg": [
     "PalletTown_PlayersHouse_1F_Frlg",

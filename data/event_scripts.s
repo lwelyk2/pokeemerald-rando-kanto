@@ -1767,3 +1767,9 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 
 	.include "data/maps/MoonRuins_Room1_Frlg/scripts.inc"
 	.include "data/maps/MoonRuins_Room1_Frlg/text.inc"
+
+	.include "data/maps/Route2_North_Frlg/scripts.inc"
+	.include "data/maps/Route2_North_Frlg/text.inc"
+
+	.include "data/maps/Route2_South_Frlg/scripts.inc"
+	.include "data/maps/Route2_South_Frlg/text.inc"
