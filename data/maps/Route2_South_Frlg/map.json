@@ -143,13 +143,6 @@
     },
     {
       "x": 17,
-      "y": -2,
-      "elevation": 3,
-      "dest_map": "MAP_DIGLETTS_CAVE_NORTH_ENTRANCE",
-      "dest_warp_id": "1"
-    },
-    {
-      "x": 17,
       "y": 9,
       "elevation": 0,
       "dest_map": "MAP_ROUTE2_HOUSE",
@@ -193,14 +186,6 @@
   ],
   "coord_events": [],
   "bg_events": [
-    {
-      "type": "sign",
-      "x": 14,
-      "y": -1,
-      "elevation": 0,
-      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "Route2_EventScript_DiglettsCaveSign"
-    },
     {
       "type": "sign",
       "x": 7,
