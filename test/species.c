@@ -1,15 +1,16 @@
 #include "global.h"
+#include "event_object_movement.h"
+#include "random_mon_generation.h"
 #include "string_util.h"
 #include "test/test.h"
 #include "constants/form_change_types.h"
 
 TEST("Form species ID tables are shared between all forms")
 {
-    u32 i;
-    u32 species = SPECIES_NONE;
+    enum Species species = SPECIES_NONE;
     const u16 *formSpeciesIdTable;
 
-    for (i = 0; i < NUM_SPECIES; i++)
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
     {
         if (gSpeciesInfo[i].formSpeciesIdTable)
         {
@@ -18,21 +19,39 @@ TEST("Form species ID tables are shared between all forms")
     }
 
     formSpeciesIdTable = gSpeciesInfo[species].formSpeciesIdTable;
-    for (i = 0; formSpeciesIdTable[i] != FORM_SPECIES_END; i++)
+    for (u32 i = 0; formSpeciesIdTable[i] != FORM_SPECIES_END; i++)
     {
-        u32 formSpeciesId = formSpeciesIdTable[i];
+        enum Species formSpeciesId = formSpeciesIdTable[i];
         EXPECT_EQ(gSpeciesInfo[formSpeciesId].formSpeciesIdTable, formSpeciesIdTable);
     }
 }
 
+TEST("Form species ID tables fit within RANDOM_MON_MAX_FORMS")
+{
+    u32 formCount;
+    enum Species species = SPECIES_NONE;
+    const u16 *formSpeciesIdTable;
+
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
+    {
+        if (gSpeciesInfo[i].formSpeciesIdTable)
+            PARAMETRIZE_LABEL("ID:%d - %S", i, gSpeciesInfo[i].speciesName) { species = i; }
+    }
+
+    formSpeciesIdTable = gSpeciesInfo[species].formSpeciesIdTable;
+    for (formCount = 0; formSpeciesIdTable[formCount] != FORM_SPECIES_END; formCount++)
+        ;
+
+    EXPECT(formCount <= RANDOM_MON_MAX_FORMS);
+}
+
 TEST("Form change tables contain only forms in the form species ID table")
 {
-    u32 i, j;
-    u32 species = SPECIES_NONE;
+    enum Species species = SPECIES_NONE;
     const struct FormChange *formChangeTable;
     const u16 *formSpeciesIdTable;
 
-    for (i = 0; i < NUM_SPECIES; i++)
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
     {
         if (gSpeciesInfo[i].formChangeTable)
         {
@@ -44,8 +63,10 @@ TEST("Form change tables contain only forms in the form species ID table")
     formSpeciesIdTable = gSpeciesInfo[species].formSpeciesIdTable;
     EXPECT(formSpeciesIdTable);
 
-    for (i = 0; formChangeTable[i].method != FORM_CHANGE_TERMINATOR; i++)
+    for (u32 i = 0; formChangeTable[i].method != FORM_CHANGE_TERMINATOR; i++)
     {
+        u32 j;
+
         if (formChangeTable[i].targetSpecies == SPECIES_NONE)
             continue;
         for (j = 0; formSpeciesIdTable[j] != FORM_SPECIES_END; j++)
@@ -61,10 +82,9 @@ TEST("Form change tables contain only forms in the form species ID table")
 
 TEST("Forms have the appropriate species form changes")
 {
-    u32 i;
-    u32 species = SPECIES_NONE;
+    enum Species species = SPECIES_NONE;
 
-    for (i = 0; i < NUM_SPECIES; i++)
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
     {
         if (gSpeciesInfo[i].isMegaEvolution
             || gSpeciesInfo[i].isGigantamax
@@ -103,11 +123,10 @@ TEST("Forms have the appropriate species form changes")
 
 TEST("Form change targets have the appropriate species flags")
 {
-    u32 i;
-    u32 species = SPECIES_NONE;
+    enum Species species = SPECIES_NONE;
     const struct FormChange *formChangeTable;
 
-    for (i = 0; i < NUM_SPECIES; i++)
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
     {
         if (gSpeciesInfo[i].formChangeTable)
         {
@@ -116,7 +135,7 @@ TEST("Form change targets have the appropriate species flags")
     }
 
     formChangeTable = gSpeciesInfo[species].formChangeTable;
-    for (i = 0; formChangeTable[i].method != FORM_CHANGE_TERMINATOR; i++)
+    for (u32 i = 0; formChangeTable[i].method != FORM_CHANGE_TERMINATOR; i++)
     {
         const struct SpeciesInfo *targetSpeciesInfo = &gSpeciesInfo[formChangeTable[i].targetSpecies];
         switch (formChangeTable[i].method)
@@ -134,19 +153,97 @@ TEST("Form change targets have the appropriate species flags")
         case FORM_CHANGE_BATTLE_GIGANTAMAX:
             EXPECT(targetSpeciesInfo->isGigantamax);
             break;
+        default:
+            break;
        }
     }
 }
 
+#if OW_POKEMON_OBJECT_EVENTS
+
+TEST("Species' overworld sprites have correct number of frames for animTable")
+{
+    ASSUME(OW_GFX_COMPRESS == OGC_FAST || OW_GFX_COMPRESS == OGC_SMALL);
+
+    enum Species species = 0;
+
+    for (enum Species j = SPECIES_NONE; j < NUM_SPECIES; j++)
+    {
+        if (IsSpeciesEnabled(j))
+            PARAMETRIZE_LABEL("ID:%d - %S", j, GetSpeciesName(j)) { species = j; }
+    }
+
+    {
+        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesInfo[species].overworldData;
+        union AnimCmd const * const * const speciesAnimTable = overworldData->anims;
+
+        if (speciesAnimTable == NULL)
+            EXPECT(NULL == overworldData->images);
+        else
+        {
+            u32 frameCount = -1;
+            if (OW_GFX_COMPRESS == OGC_FAST)
+            {
+                frameCount = ((u8*) overworldData->images->data)[1];
+            }
+            else if (OW_GFX_COMPRESS == OGC_SMALL)
+            {
+                u32 headerWord = ((u32*) overworldData->images->data)[0];
+                u32 imageSize = ((headerWord >> 4) & 0x3FFF) * 4;
+                frameCount = imageSize / overworldData->images->size;
+            }
+
+            if (speciesAnimTable == sAnimTable_Following)
+                EXPECT_EQ(6, frameCount);
+            else if (speciesAnimTable == sAnimTable_Following_Asym)
+                EXPECT_EQ(8, frameCount);
+            else
+                Test_ExitWithResult(TEST_RESULT_ASSUMPTION_FAIL, __LINE__, "%s:%d: Unknown anim table: %p", gTestRunnerState.test->filename, __LINE__, speciesAnimTable);
+        }
+    }
+
+    #if P_GENDER_DIFFERENCES
+    {
+        struct ObjectEventGraphicsInfo const * const overworldData = &gSpeciesInfo[species].overworldDataFemale;
+        union AnimCmd const * const * const speciesAnimTable = overworldData->anims;
+
+        if (speciesAnimTable == NULL)
+            EXPECT(NULL == overworldData->images);
+        else
+        {
+            u32 frameCount = -1;
+            if (OW_GFX_COMPRESS == OGC_FAST)
+            {
+                frameCount = ((u8*) overworldData->images->data)[1];
+            }
+            else if (OW_GFX_COMPRESS == OGC_SMALL)
+            {
+                u32 headerWord = ((u32*) overworldData->images->data)[0];
+                u32 imageSize = ((headerWord >> 4) & 0x3FFF) * 4;
+                frameCount = imageSize / overworldData->images->size;
+            }
+
+            if (speciesAnimTable == sAnimTable_Following)
+                EXPECT_EQ(6, frameCount);
+            else if (speciesAnimTable == sAnimTable_Following_Asym)
+                EXPECT_EQ(8, frameCount);
+            else
+                Test_ExitWithResult(TEST_RESULT_ASSUMPTION_FAIL, __LINE__, "%s:%d: Unknown anim table: %p", gTestRunnerState.test->filename, __LINE__, speciesAnimTable);
+        }
+    }
+    #endif
+}
+
+#endif
+
 TEST("No species has two evolutions that use the evolution tracker")
 {
-    u32 i, j;
-    u32 species = SPECIES_NONE;
+    enum Species species = SPECIES_NONE;
     u32 evolutionTrackerEvolutions;
     bool32 hasRecoilEvo;
     const struct Evolution *evolutions;
 
-    for (i = 0; i < NUM_SPECIES; i++)
+    for (enum Species i = SPECIES_NONE; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i) && GetSpeciesEvolutions(i) != NULL)
             PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
@@ -156,11 +253,11 @@ TEST("No species has two evolutions that use the evolution tracker")
     hasRecoilEvo = FALSE;
     evolutions = GetSpeciesEvolutions(species);
 
-    for (i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+    for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
     {
         if (evolutions[i].params == NULL)
             continue;
-        for (j = 0; evolutions[i].params[j].condition != CONDITIONS_END; j++)
+        for (u32 j = 0; evolutions[i].params[j].condition != CONDITIONS_END; j++)
         {
             if (evolutions[i].params[j].condition == IF_USED_MOVE_X_TIMES
              || evolutions[i].params[j].condition == IF_DEFEAT_X_WITH_ITEMS
@@ -186,9 +283,8 @@ extern const u8 gFallbackPokedexText[];
 
 TEST("Every species has a description")
 {
-    u32 i;
-    u32 species = SPECIES_NONE;
-    for (i = 1; i < NUM_SPECIES; i++)
+    enum Species species = SPECIES_NONE;
+    for (enum Species i = SPECIES_NONE + 1; i < NUM_SPECIES; i++)
     {
         if (IsSpeciesEnabled(i))
             PARAMETRIZE_LABEL("ID:%d - %S", i, GetSpeciesName(i)) { species = i; }
