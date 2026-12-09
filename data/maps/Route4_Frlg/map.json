@@ -13,18 +13,7 @@
   "show_map_name": true,
   "floor_number": 0,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
-  "connections": [
-    {
-      "map": "MAP_ROUTE3",
-      "offset": -60,
-      "direction": "down"
-    },
-    {
-      "map": "MAP_CERULEAN_CITY",
-      "offset": -10,
-      "direction": "right"
-    }
-  ],
+  "connections": null,
   "object_events": [
     {
       "type": "object",
@@ -84,7 +73,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACKBELT",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
       "x": 47,
       "y": 3,
       "elevation": 3,
@@ -98,7 +87,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_BLACKBELT",
+      "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT_FRLG",
       "x": 50,
       "y": 3,
       "elevation": 3,

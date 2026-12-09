@@ -753,7 +753,7 @@
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0x2FF
 
 // Unused?
-#define FLAG_0x300               0x300
+#define FLAG_WALK_THROUGH_WALLS  0x300
 #define FLAG_0x301               0x301
 #define FLAG_0x302               0x302
 #define FLAG_0x303               0x303
@@ -1290,7 +1290,7 @@
 #define SYS_FLAGS (TRAINER_FLAGS_END + 1) // 0x800
 
 // Temporary system flags
-#define FLAG_SYS_SAFARI_MODE                                        (SYS_FLAGS + 0x0)
+#define FLAG_SYS_SAFARI_MODE                                        (SYS_FLAGS + 0x0) // Unused flag
 #define FLAG_SYS_VS_SEEKER_CHARGING                                 (SYS_FLAGS + 0x1)
 #define FLAG_SYS_CRUISE_MODE                                        (SYS_FLAGS + 0x2)
 #define FLAG_SYS_ENC_UP_ITEM                                        (SYS_FLAGS + 0x3)
@@ -1532,7 +1532,7 @@
 #define FLAG_OCEANIC_MUSEUM_MET_REPORTER     0
 #define FLAG_RECEIVED_HM_STRENGTH            0
 #define FLAG_RECEIVED_HM_ROCK_SMASH          0
-#define FLAG_WHITEOUT_TO_LAVARIDGE           0 // Set after defeating Flannery, so the player cant white out from poison before receiving Go Goggles
+#define FLAG_WHITEOUT_TO_LAVARIDGE           0 // Set after defeating Flannery, so the player can't white out from poison before receiving Go Goggles
 #define FLAG_RECEIVED_HM_FLASH               0
 #define FLAG_RECEIVED_HM_FLY                 0
 #define FLAG_GROUDON_AWAKENED_MAGMA_HIDEOUT  0

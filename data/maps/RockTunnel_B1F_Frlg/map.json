@@ -3,7 +3,6 @@
   "name": "RockTunnel_B1F_Frlg",
   "layout": "LAYOUT_ROCK_TUNNEL_B1F",
   "music": "MUS_RG_MT_MOON",
-  "region": "REGION_KANTO",
   "region_map_section": "MAPSEC_ROCK_TUNNEL",
   "requires_flash": true,
   "weather": "WEATHER_NONE",
@@ -18,7 +17,7 @@
   "object_events": [
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC_FRLG",
       "x": 2,
       "y": 6,
       "elevation": 3,
@@ -88,7 +87,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC_FRLG",
       "x": 23,
       "y": 23,
       "elevation": 3,
@@ -116,7 +115,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC_FRLG",
       "x": 29,
       "y": 35,
       "elevation": 3,
@@ -412,5 +411,6 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [],
+  "region": "REGION_KANTO"
 }

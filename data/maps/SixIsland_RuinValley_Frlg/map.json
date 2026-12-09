@@ -15,8 +15,8 @@
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": [
     {
-      "map": "MAP_SIX_ISLAND_WATER_PATH",
-      "offset": -80,
+      "map": "MAP_SIX_ISLAND_WATER_PATH_SOUTH_FRLG",
+      "offset": 0,
       "direction": "right"
     }
   ],
@@ -94,7 +94,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SUPER_NERD",
+      "graphics_id": "OBJ_EVENT_GFX_POKE_MANIAC_FRLG",
       "x": 21,
       "y": 29,
       "elevation": 5,
